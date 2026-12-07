@@ -1,0 +1,518 @@
+/* ==========================================================================
+   1. CSS VARIABLES & MONOCHROME DESIGN SYSTEM
+   ========================================================================== */
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f4f4f4;
+  --bg-dark: #0a0a0a;
+  --bg-card-dark: #141414;
+  --text-primary: #0a0a0a;
+  --text-secondary: #4a4a4a;
+  --text-inverse: #ffffff;
+  --border-light: #dcdcdc;
+  --border-dark: #0a0a0a;
+  --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'Courier New', Courier, monospace;
+  --transition: all 0.25s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ==========================================================================
+   2. HEADER & STICKY NAVIGATION BAR
+   ========================================================================== */
+header {
+  background-color: var(--bg-dark);
+  color: var(--text-inverse);
+  border-bottom: 2px solid var(--border-dark);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand-logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 2px solid var(--text-inverse);
+  padding: 0.25rem 0.65rem;
+}
+
+.brand-logo span {
+  background-color: var(--text-inverse);
+  color: var(--bg-dark);
+  padding: 0 0.3rem;
+  margin-right: 0.25rem;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+nav a {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid transparent;
+  transition: var(--transition);
+}
+
+nav a:hover,
+nav a:focus,
+nav a.active {
+  background-color: var(--text-inverse);
+  color: var(--bg-dark);
+}
+
+/* ==========================================================================
+   3. LAYOUT CONTAINERS & TYPOGRAPHY
+   ========================================================================== */
+main {
+  flex: 1;
+  width: 100%;
+  animation: fadeIn 0.35s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+}
+
+.page-banner {
+  background-color: var(--bg-dark);
+  color: var(--text-inverse);
+  padding: 4rem 1.5rem;
+  border-bottom: 4px solid #333;
+}
+
+.page-banner-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #a0a0a0;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+h1 {
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border-dark);
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.lead-text {
+  font-size: 1.1rem;
+  max-width: 720px;
+  color: #d4d4d4;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 2px solid var(--border-dark);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-dark {
+  background-color: var(--bg-dark);
+  color: var(--text-inverse);
+}
+
+.btn-dark:hover {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.btn-light {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border-color: var(--text-inverse);
+}
+
+.btn-light:hover {
+  background-color: transparent;
+  color: var(--text-inverse);
+}
+
+/* ==========================================================================
+   4. PURE-CSS HERO SLIDER (HOME PAGE)
+   ========================================================================== */
+.hero-slider {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+  color: var(--text-inverse);
+  border-bottom: 3px solid var(--border-dark);
+}
+
+.slides-track {
+  display: flex;
+  width: 300%;
+  height: 100%;
+  animation: slideShow 15s infinite ease-in-out;
+}
+
+.hero-slider:hover .slides-track {
+  animation-play-state: paused;
+}
+
+.slide {
+  width: 33.3333%;
+  height: 100%;
+  padding: 4rem 1.5rem;
+  display: flex;
+  align-items: center;
+  border-right: 1px solid #222;
+}
+
+.slide:nth-child(1) { background: linear-gradient(135deg, #000000 0%, #1c1c1c 100%); }
+.slide:nth-child(2) { background: linear-gradient(135deg, #141414 0%, #000000 100%); }
+.slide:nth-child(3) { background: linear-gradient(135deg, #0a0a0a 0%, #262626 100%); }
+
+.slide-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.slide-content h1 {
+  max-width: 780px;
+  font-size: 2.8rem;
+}
+
+.slide-content p {
+  max-width: 640px;
+  color: #cccccc;
+  margin-bottom: 1.75rem;
+  font-size: 1.05rem;
+}
+
+.slider-indicator {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: #999;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 0.3rem 0.8rem;
+  border: 1px solid #444;
+}
+
+@keyframes slideShow {
+  0%, 28% { transform: translateX(0%); }
+  33%, 61% { transform: translateX(-33.3333%); }
+  66%, 95% { transform: translateX(-66.6666%); }
+  100% { transform: translateX(0%); }
+}
+
+/* ==========================================================================
+   5. GRIDS, CARDS, METRICS & TABLES
+   ========================================================================== */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.75rem;
+  margin-top: 2rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-dark);
+  border-top: 5px solid var(--border-dark);
+  padding: 1.75rem;
+  transition: var(--transition);
+}
+
+.card:hover {
+  background-color: var(--bg-secondary);
+  transform: translateY(-3px);
+}
+
+.card-dark {
+  background-color: var(--bg-dark);
+  color: var(--text-inverse);
+  border: 1px solid var(--border-dark);
+  padding: 1.75rem;
+}
+
+.card-num {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.metrics-strip {
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.metrics-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.metric-box strong {
+  display: block;
+  font-size: 2.4rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.metric-box span {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+}
+
+/* Monochrome Data Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+}
+
+th, td {
+  border: 1px solid var(--border-dark);
+  padding: 0.9rem 1rem;
+  text-align: left;
+}
+
+th {
+  background-color: var(--bg-dark);
+  color: var(--text-inverse);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+tr:nth-child(even) {
+  background-color: var(--bg-secondary);
+}
+
+/* ==========================================================================
+   6. INTERACTIVE HTML5 ACCORDIONS (<details> / <summary>)
+   ========================================================================== */
+details {
+  border: 1px solid var(--border-dark);
+  margin-bottom: 1rem;
+  background-color: var(--bg-primary);
+}
+
+summary {
+  padding: 1.1rem 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-secondary);
+  transition: var(--transition);
+}
+
+summary:hover {
+  background-color: var(--bg-dark);
+  color: var(--text-inverse);
+}
+
+summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+details[open] summary {
+  background-color: var(--bg-dark);
+  color: var(--text-inverse);
+}
+
+details[open] summary::after {
+  content: "−";
+}
+
+.accordion-body {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border-dark);
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   7. FORMS (CONTACT PAGE)
+   ========================================================================== */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.4rem;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1.5px solid var(--border-dark);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  background-color: var(--bg-secondary);
+  border-width: 2px;
+}
+
+/* ==========================================================================
+   8. FOOTER
+   ========================================================================== */
+footer {
+  background-color: var(--bg-dark);
+  color: var(--text-inverse);
+  border-top: 4px solid #333;
+  margin-top: auto;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+}
+
+.footer-inner h4 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #333;
+  padding-bottom: 0.4rem;
+}
+
+.footer-inner ul li {
+  margin-bottom: 0.45rem;
+  font-size: 0.9rem;
+  color: #bbbbbb;
+}
+
+.footer-inner ul li a:hover {
+  color: var(--text-inverse);
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  border-top: 1px solid #222;
+  text-align: center;
+  padding: 1.25rem;
+  font-size: 0.8rem;
+  color: #888888;
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 768px) {
+  h1, .slide-content h1 { font-size: 2rem; }
+  .hero-slider { height: auto; min-height: 420px; }
+}
